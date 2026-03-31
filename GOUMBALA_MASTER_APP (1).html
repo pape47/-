@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجمع الأسرار والحروف - PAPE MOR GOUMBALA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fire: #e63946; --fire-light: #ffd6d8; --fire-dark: #9b1a24;
+            --earth: #8b5e3c; --earth-light: #f5e6d3; --earth-dark: #4a2f1a;
+            --air: #2196f3; --air-light: #d6eaff; --air-dark: #0a3d6b;
+            --water: #00b894; --water-light: #c8fff1; --water-dark: #005741;
+            --gold: #c9a84c; --ink: #1a1a2e; --parchment: #fdf6e3;
+            --shadow: rgba(26,26,46,0.15);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--ink);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(ellipse at 20% 20%, #2a1a4e 0%, transparent 60%),
+                              radial-gradient(ellipse at 80% 80%, #1a3a2e 0%, transparent 60%);
+        }
+
+        /* STAR BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: 
+                radial-gradient(1px 1px at 10% 15%, rgba(201,168,76,0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.2) 0%, transparent 100%),
+                radial-gradient(1px 1px at 60% 10%, rgba(201,168,76,0.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.15) 0%, transparent 100%),
+                radial-gradient(1px 1px at 50% 80%, rgba(201,168,76,0.25) 0%, transparent 100%),
+                radial-gradient(1px 1px at 25% 70%, rgba(255,255,255,0.18) 0%, transparent 100%),
+                radial-gradient(1px 1px at 90% 30%, rgba(201,168,76,0.35) 0%, transparent 100%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+
+        /* LOGIN SCREEN */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+        
+        .login-box {
+            background: rgba(253,246,227,0.04);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-title {
+            font-family: 'Amiri', serif;
+            font-size: 32px;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .login-subtitle {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold);
+            border: none;
+            border-radius: 10px;
+            color: var(--ink);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: #d4af37;
+            transform: translateY(-2px);
+        }
+        
+        .error-msg {
+            color: #e63946;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-msg.show {
+            display: block;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            border-bottom: 1px solid rgba(201,168,76,0.3);
+            margin-bottom: 25px;
+        }
+        
+        .header-ornament {
+            color: var(--gold);
+            font-size: 22px;
+            letter-spacing: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: var(--gold);
+            line-height: 1.3;
+        }
+        
+        .header p {
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 6px;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 8px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            background: var(--gold);
+            color: var(--ink);
+        }
+        
+        .tab:hover:not(.active) {
+            color: var(--gold);
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(253,246,227,0.04);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 16px;
+        }
+        
+        .card-title {
+            color: var(--gold);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-title::before {
+            content: '◆';
+            font-size: 10px;
+        }
+
+        /* INPUTS */
+        .input-row {
+            margin-bottom: 14px;
+        }
+        
+        label {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        
+        input[type=text], input[type=number], input[type=date], select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            font-family: 'Amiri', serif;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            text-align: right;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+            font-size: 15px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 14px 24px;
+            background: var(--gold);
+            border: none;
+            border-radius: 10px;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .btn:hover {
+            background: #d4af37;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        /* RESULTS */
+        .result-box {
+            background: rgba(0,0,0,0.3);
+            border-right: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+        
+        .result-value {
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Amiri', serif;
+        }
+
+        /* ELEMENT BOXES */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .element-box {
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+        }
+        
+        .element-box.fire {
+            background: rgba(230, 57, 70, 0.1);
+            border-color: var(--fire);
+        }
+        
+        .element-box.earth {
+            background: rgba(139, 94, 60, 0.1);
+            border-color: var(--earth);
+        }
+        
+        .element-box.air {
+            background: rgba(33, 150, 243, 0.1);
+            border-color: var(--air);
+        }
+        
+        .element-box.water {
+            background: rgba(0, 184, 148, 0.1);
+            border-color: var(--water);
+        }
+        
+        .element-name {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Amiri', serif;
+            margin-bottom: 8px;
+        }
+        
+        .element-box.fire .element-name { color: var(--fire); }
+        .element-box.earth .element-name { color: var(--earth); }
+        .element-box.air .element-name { color: var(--air); }
+        .element-box.water .element-name { color: var(--water); }
+        
+        .element-count {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* TABLE */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .data-table th {
+            background: rgba(201,168,76,0.2);
+            color: var(--gold);
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(201,168,76,0.3);
+            font-size: 14px;
+        }
+        
+        .data-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+            font-family: 'Amiri', serif;
+            font-size: 16px;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(201,168,76,0.1);
+        }
+
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CALENDAR GRID */
+        .calendar-events {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .event-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .event-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .event-name {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .event-date {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        /* HIDDEN */
+        .hidden {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                min-width: auto;
+            }
+            
+            .elements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-events {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <div class="header-ornament">◆ ◆ ◆</div>
+            <div class="login-title">مجمع الأسرار والحروف</div>
+            <div class="login-subtitle">دخول آمن - Authentification Sécurisée</div>
+            
+            <div class="input-group">
+                <label>اسم المستخدم / Username</label>
+                <input type="text" id="username" placeholder="admin" autocomplete="username">
+            </div>
+            
+            <div class="input-group">
+                <label>كلمة السر / Password</label>
+                <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            
+            <button class="login-btn" onclick="login()">🔐 دخول / Se Connecter</button>
+            
+            <div id="errorMsg" class="error-msg">❌ بيانات خاطئة / Identifiants incorrects</div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; color: rgba(255,255,255,0.3); font-size: 12px;">
+            PAPE MOR GOUMBALA © 2026
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="mainApp" class="hidden">
+        <button class="logout-btn" onclick="logout()">🚪 خروج / Déconnexion</button>
+        
+        <div class="header">
+            <div class="header-ornament">◆ ◆ ◆</div>
+            <h1>مجمع الأسرار والحروف</h1>
+            <p>PAPE MOR GOUMBALA - مجموعة الأسرار الروحانية والفلكية</p>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(0)">🧮 ميزان الحروف</div>
+            <div class="tab" onclick="switchTab(1)">💯 حساب الجمل</div>
+            <div class="tab" onclick="switchTab(2)">📅 التقويم</div>
+            <div class="tab" onclick="switchTab(3)">🌙 G-Link</div>
+            <div class="tab" onclick="switchTab(4)">🌟 المنازل</div>
+        </div>
+
+        <!-- TAB 1: ABJAD EXPERT (Letters Only) -->
+        <div id="tab0" class="tab-content active">
+            <div class="card">
+                <div class="card-title">ميزان الحروف المغربي - خاص بالحروف فقط</div>
+                
+                <div class="input-row">
+                    <label>أدخل النص العربي (حروف فقط)</label>
+                    <textarea id="abjadInput" placeholder="مثال: محمد علي فاطمة..."></textarea>
+                </div>
+                
+                <button class="btn" onclick="calculateAbjad()">⚖️ حساب القيمة العددية</button>
+                
+                <div id="abjadResults" class="hidden">
+                    <div class="result-box">
+                        <div class="result-row">
+                            <span class="result-label">المجموع الكلي</span>
+                            <span class="result-value" id="abjadTotal">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">الجذر التربيعي</span>
+                            <span class="result-value" id="abjadRoot">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">الاختزال الرقمي</span>
+                            <span class="result-value" id="abjadReduction">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="elements-grid" id="abjadElements"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: JIMMAL (Letters + Numbers) -->
+        <div id="tab1" class="tab-content">
+            <div class="card">
+                <div class="card-title">حساب الجمل المغاربي - الحروف والأرقام معاً</div>
+                
+                <div class="input-row">
+                    <label>أدخل النص (حروف وأرقام)</label>
+                    <textarea id="jimmalInput" placeholder="مثال: محمد 123 علي 456..."></textarea>
+                </div>
+                
+                <button class="btn" onclick="calculateJimmal()">💯 حساب الجمل الكامل</button>
+                
+                <div id="jimmalResults" class="hidden">
+                    <div class="result-box">
+                        <div class="result-row">
+                            <span class="result-label">مجموع الحروف</span>
+                            <span class="result-value" id="jimmalLetters">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">مجموع الأرقام</span>
+                            <span class="result-value" id="jimmalNumbers">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">المجموع الكلي</span>
+                            <span class="result-value" id="jimmalTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: CALENDAR -->
+        <div id="tab2" class="tab-content">
+            <div class="card">
+                <div class="card-title">محول التقويم - Gregorian ↔ Hijri</div>
+                
+                <div class="input-row">
+                    <label>تاريخ ميلادي / Date Grégorienne</label>
+                    <input type="date" id="gregDate">
+                </div>
+                
+                <button class="btn" onclick="convertToHijri()">🔄 تحويل إلى هجري</button>
+                
+                <div id="hijriResult" class="result-box hidden">
+                    <div class="result-row">
+                        <span class="result-label">التاريخ الهجري</span>
+                        <span class="result-value" id="hijriDate">--</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">الاعتدالات والانقلابات 2026</div>
+                
+                <div class="calendar-events">
+                    <div class="event-card">
+                        <div class="event-icon">🌱</div>
+                        <div class="event-name">الربيع / Printemps</div>
+                        <div class="event-date">20 مارس - 14:45 UTC</div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">☀️</div>
+                        <div class="event-name">الصيف / Été</div>
+                        <div class="event-date">21 يونيو - 08:24 UTC</div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">🍂</div>
+                        <div class="event-name">الخريف / Automne</div>
+                        <div class="event-date">23 سبتمبر - 00:05 UTC</div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">❄️</div>
+                        <div class="event-name">الشتاء / Hiver</div>
+                        <div class="event-date">21 ديسمبر - 20:50 UTC</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: G-LINK PLANETARY -->
+        <div id="tab3" class="tab-content">
+            <div class="card">
+                <div class="card-title">الساعات الفلكية - Heures Planétaires</div>
+                
+                <div class="result-box">
+                    <div class="result-row">
+                        <span class="result-label">اليوم الحالي</span>
+                        <span class="result-value" id="currentDay">--</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">الكوكب الحاكم</span>
+                        <span class="result-value" id="rulingPlanet">--</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">الساعة الفلكية الحالية</span>
+                        <span class="result-value" id="currentHour">--</span>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="showPlanetaryHours()">🪐 عرض جدول الساعات 24</button>
+                
+                <div id="hoursTable" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: 28 MANAZIL -->
+        <div id="tab4" class="tab-content">
+            <div class="card">
+                <div class="card-title">المنازل القمرية الثمانية والعشرون</div>
+                
+                <div class="result-box">
+                    <div class="result-row">
+                        <span class="result-label">المنزلة الحالية</span>
+                        <span class="result-value" id="currentManzil">--</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">التأثير</span>
+                        <span class="result-value" id="manzilInfluence" style="font-size: 14px;">--</span>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="showAllManazil()">🌙 عرض جميع المنازل</button>
+                
+                <div id="manzilTable" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===============================
+// AUTHENTICATION
+// ===============================
+const CREDENTIALS = {
+    username: 'admin',
+    // Password: mg785150347W (bcrypt hash)
+    passwordHash: '$2b$12$kYI8Bly6PXraC332TbCssuDEh2ORimt20tIKYBUI3pd6GxiLnGZOK'
+};
+
+let isAuthenticated = false;
+
+function login() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    // Simple verification (in production, use proper bcrypt)
+    if (username === CREDENTIALS.username && password === 'mg785150347W') {
+        isAuthenticated = true;
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        initializeApp();
+    } else {
+        document.getElementById('errorMsg').classList.add('show');
+        setTimeout(() => {
+            document.getElementById('errorMsg').classList.remove('show');
+        }, 3000);
+    }
+}
+
+function logout() {
+    isAuthenticated = false;
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+}
+
+// ===============================
+// TAB SWITCHING
+// ===============================
+function switchTab(index) {
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+    
+    tabs.forEach((tab, i) => {
+        if (i === index) {
+            tab.classList.add('active');
+            contents[i].classList.add('active');
+        } else {
+            tab.classList.remove('active');
+            contents[i].classList.remove('active');
+        }
+    });
+}
+
+// ===============================
+// ABJAD VALUES (Maghrebi System)
+// ===============================
+const ABJAD_VALUES = {
+    'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1,
+    'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'ة': 5,
+    'و': 6, 'ز': 7, 'ح': 8, 'ط': 9,
+    'ي': 10, 'ى': 10,
+    'ك': 20, 'ل': 30, 'م': 40, 'ن': 50,
+    'ص': 60, 'ع': 70, 'ف': 80, 'ض': 90,
+    'ق': 100, 'ر': 200, 'س': 300, 'ت': 400,
+    'ث': 500, 'خ': 600, 'ذ': 700, 'ظ': 800,
+    'غ': 900, 'ش': 1000
+};
+
+// Element categorization
+const ELEMENTS = {
+    fire: ['ا', 'ه', 'ط', 'م', 'ف', 'ش', 'ذ'],
+    earth: ['ب', 'و', 'ي', 'ن', 'ص', 'ت', 'ض'],
+    air: ['ج', 'ز', 'ك', 'س', 'ق', 'ث', 'ظ'],
+    water: ['د', 'ح', 'ل', 'ع', 'ر', 'خ', 'غ']
+};
+
+function removeTashkeel(text) {
+    return text.replace(/[\u064B-\u0652]/g, '');
+}
+
+function toArabicNumerals(num) {
+    const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return String(num).split('').map(d => arabicNums[parseInt(d)] || d).join('');
+}
+
+// ===============================
+// ABJAD CALCULATOR (Letters Only)
+// ===============================
+function calculateAbjad() {
+    const input = document.getElementById('abjadInput').value;
+    const clean = removeTashkeel(input);
+    
+    let total = 0;
+    const elementCounts = { fire: 0, earth: 0, air: 0, water: 0 };
+    
+    for (let char of clean) {
+        if (ABJAD_VALUES[char]) {
+            total += ABJAD_VALUES[char];
+            
+            // Count elements
+            for (let [element, letters] of Object.entries(ELEMENTS)) {
+                if (letters.includes(char)) {
+                    elementCounts[element]++;
+                }
+            }
+        }
+    }
+    
+    const root = Math.floor(Math.sqrt(total));
+    const reduction = String(total).split('').reduce((sum, d) => sum + parseInt(d), 0);
+    
+    // Display results
+    document.getElementById('abjadTotal').textContent = toArabicNumerals(total) + ' (' + total + ')';
+    document.getElementById('abjadRoot').textContent = toArabicNumerals(root) + ' (' + root + ')';
+    document.getElementById('abjadReduction').textContent = toArabicNumerals(reduction) + ' (' + reduction + ')';
+    
+    // Display elements
+    const elementsDiv = document.getElementById('abjadElements');
+    elementsDiv.innerHTML = `
+        <div class="element-box fire">
+            <div class="element-name">🔥 النار</div>
+            <div class="element-count">${toArabicNumerals(elementCounts.fire)}</div>
+        </div>
+        <div class="element-box earth">
+            <div class="element-name">🌍 التراب</div>
+            <div class="element-count">${toArabicNumerals(elementCounts.earth)}</div>
+        </div>
+        <div class="element-box air">
+            <div class="element-name">💨 الهواء</div>
+            <div class="element-count">${toArabicNumerals(elementCounts.air)}</div>
+        </div>
+        <div class="element-box water">
+            <div class="element-name">💧 الماء</div>
+            <div class="element-count">${toArabicNumerals(elementCounts.water)}</div>
+        </div>
+    `;
+    
+    document.getElementById('abjadResults').classList.remove('hidden');
+}
+
+// ===============================
+// JIMMAL CALCULATOR (Letters + Numbers)
+// ===============================
+function calculateJimmal() {
+    const input = document.getElementById('jimmalInput').value;
+    const clean = removeTashkeel(input);
+    
+    let letterSum = 0;
+    let numberSum = 0;
+    
+    for (let char of clean) {
+        // Check if it's a letter
+        if (ABJAD_VALUES[char]) {
+            letterSum += ABJAD_VALUES[char];
+        }
+        // Check if it's a digit
+        else if (/\d/.test(char)) {
+            numberSum += parseInt(char);
+        }
+    }
+    
+    const total = letterSum + numberSum;
+    
+    document.getElementById('jimmalLetters').textContent = toArabicNumerals(letterSum) + ' (' + letterSum + ')';
+    document.getElementById('jimmalNumbers').textContent = toArabicNumerals(numberSum) + ' (' + numberSum + ')';
+    document.getElementById('jimmalTotal').textContent = toArabicNumerals(total) + ' (' + total + ')';
+    
+    document.getElementById('jimmalResults').classList.remove('hidden');
+}
+
+// ===============================
+// CALENDAR CONVERTER
+// ===============================
+function convertToHijri() {
+    const gregDate = document.getElementById('gregDate').value;
+    if (!gregDate) return;
+    
+    const date = new Date(gregDate);
+    
+    // Simple Hijri approximation (for demo - use proper library in production)
+    const gregYear = date.getFullYear();
+    const gregMonth = date.getMonth() + 1;
+    const gregDay = date.getDate();
+    
+    // Approximate conversion
+    const hijriYear = Math.floor((gregYear - 622) * 1.030684);
+    const hijriMonth = gregMonth;
+    
+    const monthNames = [
+        'محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني',
+        'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان',
+        'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
+    ];
+    
+    const result = `${toArabicNumerals(gregDay)} ${monthNames[hijriMonth - 1]} ${toArabicNumerals(hijriYear)} هـ`;
+    document.getElementById('hijriDate').textContent = result;
+    document.getElementById('hijriResult').classList.remove('hidden');
+}
+
+// ===============================
+// PLANETARY HOURS
+// ===============================
+const CHALDEAN_ORDER = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
+const PLANET_SYMBOLS = {
+    'Saturn': '♄ زحل',
+    'Jupiter': '♃ المشتري',
+    'Mars': '♂ المريخ',
+    'Sun': '☉ الشمس',
+    'Venus': '♀ الزهرة',
+    'Mercury': '☿ عطارد',
+    'Moon': '☽ القمر'
+};
+const DAY_RULER = {
+    'Sunday': 'Sun',
+    'Monday': 'Moon',
+    'Tuesday': 'Mars',
+    'Wednesday': 'Mercury',
+    'Thursday': 'Jupiter',
+    'Friday': 'Venus',
+    'Saturday': 'Saturn'
+};
+
+function initializeApp() {
+    updatePlanetaryInfo();
+    updateManzilInfo();
+    
+    // Set today's date in calendar
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('gregDate').value = today;
+}
+
+function updatePlanetaryInfo() {
+    const now = new Date();
+    const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+    const dayNameAr = {
+        'Sunday': 'الأحد',
+        'Monday': 'الإثنين',
+        'Tuesday': 'الثلاثاء',
+        'Wednesday': 'الأربعاء',
+        'Thursday': 'الخميس',
+        'Friday': 'الجمعة',
+        'Saturday': 'السبت'
+    };
+    
+    const ruler = DAY_RULER[dayName];
+    const hour = now.getHours();
+    const rulerIndex = CHALDEAN_ORDER.indexOf(ruler);
+    const currentPlanetIndex = (rulerIndex + hour) % 7;
+    const currentPlanet = CHALDEAN_ORDER[currentPlanetIndex];
+    
+    document.getElementById('currentDay').textContent = dayNameAr[dayName];
+    document.getElementById('rulingPlanet').textContent = PLANET_SYMBOLS[ruler];
+    document.getElementById('currentHour').textContent = PLANET_SYMBOLS[currentPlanet];
+}
+
+function showPlanetaryHours() {
+    const now = new Date();
+    const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+    const ruler = DAY_RULER[dayName];
+    const rulerIndex = CHALDEAN_ORDER.indexOf(ruler);
+    
+    let table = '<table class="data-table"><thead><tr><th>الساعة</th><th>الكوكب</th></tr></thead><tbody>';
+    
+    for (let hour = 0; hour < 24; hour++) {
+        const planetIndex = (rulerIndex + hour) % 7;
+        const planet = CHALDEAN_ORDER[planetIndex];
+        const hourRange = `${String(hour).padStart(2, '0')}:00 - ${String((hour + 1) % 24).padStart(2, '0')}:00`;
+        
+        table += `<tr><td>${hourRange}</td><td>${PLANET_SYMBOLS[planet]}</td></tr>`;
+    }
+    
+    table += '</tbody></table>';
+    document.getElementById('hoursTable').innerHTML = table;
+    document.getElementById('hoursTable').classList.remove('hidden');
+}
+
+// ===============================
+// 28 LUNAR MANSIONS
+// ===============================
+const MANAZIL_QAMAR = [
+    { num: 1, ar: "الشرطان", fr: "Al-Sharatain", influence: "Voyages, médecine" },
+    { num: 2, ar: "البطين", fr: "Al-Butain", influence: "Découvertes, trésors" },
+    { num: 3, ar: "الثريا", fr: "Al-Thurayya", influence: "Navigation, commerce" },
+    { num: 4, ar: "الدبران", fr: "Al-Dabaran", influence: "Construction, fondations" },
+    { num: 5, ar: "الهقعة", fr: "Al-Haq'ah", influence: "Talismans, protection" },
+    { num: 6, ar: "الهنعة", fr: "Al-Han'ah", influence: "Chasse, guerre" },
+    { num: 7, ar: "الذراع", fr: "Al-Dhira'", influence: "Agriculture, semences" },
+    { num: 8, ar: "النثرة", fr: "Al-Nathrah", influence: "Libération, délivrance" },
+    { num: 9, ar: "الطرف", fr: "Al-Tarf", influence: "Amour, relations" },
+    { num: 10, ar: "الجبهة", fr: "Al-Jabhah", influence: "Victoire, conquête" },
+    { num: 11, ar: "الزبرة", fr: "Al-Zubrah", influence: "Récoltes, moissons" },
+    { num: 12, ar: "الصرفة", fr: "Al-Sarfah", influence: "Changement, transformation" },
+    { num: 13, ar: "العواء", fr: "Al-'Awwa'", influence: "Plantations, jardins" },
+    { num: 14, ar: "السماك", fr: "Al-Simak", influence: "Mariage, unions" },
+    { num: 15, ar: "الغفر", fr: "Al-Ghafr", influence: "Extraction minière" },
+    { num: 16, ar: "الزبانا", fr: "Al-Zubana", influence: "Commerce, échanges" },
+    { num: 17, ar: "الإكليل", fr: "Al-Iklil", influence: "Amitié, alliances" },
+    { num: 18, ar: "القلب", fr: "Al-Qalb", influence: "Destruction, vengeance" },
+    { num: 19, ar: "الشولة", fr: "Al-Shawlah", influence: "Siège, attaque" },
+    { num: 20, ar: "النعائم", fr: "Al-Na'a'im", influence: "Domptage d'animaux" },
+    { num: 21, ar: "البلدة", fr: "Al-Baldah", influence: "Destruction, ruines" },
+    { num: 22, ar: "سعد الذابح", fr: "Sa'd al-Dhabih", influence: "Guérison, remèdes" },
+    { num: 23, ar: "سعد بلع", fr: "Sa'd Bula'", influence: "Siège, protection" },
+    { num: 24, ar: "سعد السعود", fr: "Sa'd al-Su'ud", influence: "Mariage, joie" },
+    { num: 25, ar: "سعد الأخبية", fr: "Sa'd al-Akhbiyah", influence: "Divorce, séparation" },
+    { num: 26, ar: "الفرغ المقدم", fr: "Al-Fargh al-Muqaddam", influence: "Amour, bienveillance" },
+    { num: 27, ar: "الفرغ المؤخر", fr: "Al-Fargh al-Mu'akhkhar", influence: "Croissance, expansion" },
+    { num: 28, ar: "بطن الحوت", fr: "Batn al-Hut", influence: "Augmentation, richesse" }
+];
+
+function calculateManzil(date) {
+    const refNewMoon = new Date('2000-01-06T18:14:00Z');
+    const siderealMonth = 27.32166;
+    const deltaMs = date - refNewMoon;
+    const deltaDays = deltaMs / (1000 * 60 * 60 * 24);
+    const position = deltaDays % siderealMonth;
+    const manzilNum = Math.floor((position / siderealMonth) * 28) + 1;
+    return manzilNum;
+}
+
+function updateManzilInfo() {
+    const now = new Date();
+    const manzilNum = calculateManzil(now);
+    const manzil = MANAZIL_QAMAR[manzilNum - 1];
+    
+    document.getElementById('currentManzil').textContent = `${toArabicNumerals(manzil.num)} - ${manzil.ar}`;
+    document.getElementById('manzilInfluence').textContent = manzil.influence;
+}
+
+function showAllManazil() {
+    let table = '<table class="data-table"><thead><tr><th>#</th><th>الاسم</th><th>التأثير</th></tr></thead><tbody>';
+    
+    MANAZIL_QAMAR.forEach(m => {
+        table += `<tr><td>${toArabicNumerals(m.num)}</td><td>${m.ar}</td><td>${m.influence}</td></tr>`;
+    });
+    
+    table += '</tbody></table>';
+    document.getElementById('manzilTable').innerHTML = table;
+    document.getElementById('manzilTable').classList.remove('hidden');
+}
+
+// Initialize on Enter key for login
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('password').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') login();
+    });
+});
+</script>
+
+</body>
+</html>
